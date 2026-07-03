@@ -1,0 +1,266 @@
+﻿<Page x:Class="TehnoProm.Pages.ClientsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F3F6FA">
+
+
+    <Grid>
+
+        <ScrollViewer>
+
+
+            <StackPanel Margin="30">
+
+
+                <TextBlock Text="Клиенты / Заказчики"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#1F3A63"/>
+
+
+
+                <!-- Добавление клиента -->
+
+                <Border Background="White"
+                        CornerRadius="15"
+                        Margin="0,25,0,20">
+
+
+                    <StackPanel Margin="20">
+
+
+                        <TextBlock Text="Добавление / редактирование клиента"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#1F3A63"/>
+
+
+
+                        <TextBlock Text="Название организации"
+                                   Margin="0,20,0,5"/>
+
+
+                        <TextBox x:Name="tbOrganization"/>
+
+
+
+                        <TextBlock Text="Контактное лицо"
+                                   Margin="0,15,0,5"/>
+
+
+                        <TextBox x:Name="tbContact"/>
+
+
+
+                        <TextBlock Text="Телефон"
+                                   Margin="0,15,0,5"/>
+
+
+                        <TextBox x:Name="tbPhone"/>
+
+
+
+                        <TextBlock Text="Email"
+                                   Margin="0,15,0,5"/>
+
+
+                        <TextBox x:Name="tbEmail"/>
+
+
+
+                        <TextBlock Text="ИНН"
+                                   Margin="0,15,0,5"/>
+
+
+                        <TextBox x:Name="tbINN"/>
+
+
+
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,20,0,0">
+
+
+                            <Button x:Name="btnAdd"
+                                    Content="Добавить клиента"
+                                    Width="220"
+                                    Height="45"
+                                    Background="#F58A07"
+                                    Foreground="White"/>
+
+
+
+                            <Button x:Name="btnEdit"
+                                    Content="Сохранить изменения"
+                                    Width="220"
+                                    Height="45"
+                                    Margin="15,0,0,0"
+                                    Background="#1F3A63"
+                                    Foreground="White"/>
+
+
+                        </StackPanel>
+
+
+
+                    </StackPanel>
+
+
+                </Border>
+
+
+
+
+
+
+                <!-- Поиск -->
+
+
+                <TextBlock Text="Поиск"
+                           FontWeight="Bold"/>
+
+
+                <TextBox x:Name="tbSearch"
+                         Height="40"
+                         TextChanged="Search_TextChanged"/>
+
+
+
+
+
+
+                <!-- Таблица -->
+
+
+                <Border Background="White"
+                        CornerRadius="15"
+                        Margin="0,20,0,0">
+
+
+
+                    <DataGrid x:Name="dgClients"
+                              Height="350"
+                              Margin="15"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionChanged="dgClients_SelectionChanged">
+
+
+
+                        <DataGrid.Columns>
+
+
+
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                Width="60">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextCenterStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="Организация"
+                                                Binding="{Binding OrganizationName}"
+                                                Width="250">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="Контакт"
+                                                Binding="{Binding ContactPerson}"
+                                                Width="180">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="Телефон"
+                                                Binding="{Binding Phone}"
+                                                Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="Email"
+                                                Binding="{Binding Email}"
+                                                Width="180">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="ИНН"
+                                                Binding="{Binding INN}"
+                                                Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <!-- Удаление -->
+
+
+                            <DataGridTemplateColumn Header="Действие"
+                                                    Width="120">
+
+
+                                <DataGridTemplateColumn.CellTemplate>
+
+
+                                    <DataTemplate>
+
+
+                                        <Button Content="Удалить"
+                                                Background="#C62828"
+                                                Foreground="White"
+                                                Height="30"
+                                                Click="Delete_Click"/>
+
+
+                                    </DataTemplate>
+
+
+                                </DataGridTemplateColumn.CellTemplate>
+
+
+                            </DataGridTemplateColumn>
+
+
+
+                        </DataGrid.Columns>
+
+
+
+                    </DataGrid>
+
+
+
+                </Border>
+
+
+
+            </StackPanel>
+
+
+        </ScrollViewer>
+
+
+    </Grid>
+
+
+</Page>

@@ -1,0 +1,77 @@
+﻿<Window x:Class="TehnoProm.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ТехноПром"
+        Width="1500"
+        Height="850"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковое меню -->
+        <Border Background="#1F3A63">
+            <DockPanel>
+
+                <!-- Верхняя часть: логотип + роль пользователя -->
+                <StackPanel DockPanel.Dock="Top">
+
+                    <TextBlock Text="ТЕХНОПРОМ"
+                               Foreground="White"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Margin="20,25,20,15"/>
+
+                    <!-- Рамка с ролью пользователя -->
+                    <Border Background="#2A4A7A"
+                            BorderBrush="#F58A07"
+                            BorderThickness="1.5"
+                            CornerRadius="10"
+                            Margin="20,0,20,20"
+                            Padding="10,10">
+                        <TextBlock x:Name="tbUserRole"
+                                   Foreground="White"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Навигация -->
+                    <Button x:Name="btnDashboard" Content="Главная"            Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnOrders"    Content="Заказы"             Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnEquipment" Content="Оборудование"       Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnClients"   Content="Клиенты"            Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnQuality"   Content="Контроль качества"  Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnShipment"  Content="Отгрузки"           Style="{StaticResource NavButton}"/>
+                    <Button x:Name="btnUsers"     Content="Сотрудники"         Style="{StaticResource NavButton}"/>
+
+                </StackPanel>
+
+                <!-- Кнопка выхода — всегда внизу -->
+                <Button x:Name="btnLogout"
+                        DockPanel.Dock="Bottom"
+                        Content="Выйти из аккаунта"
+                        Background="#C62828"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Height="44"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Margin="15,10,15,20"/>
+
+            </DockPanel>
+        </Border>
+
+        <!-- Рабочая область -->
+        <Frame x:Name="MainFrame"
+               Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
+
+    </Grid>
+</Window>

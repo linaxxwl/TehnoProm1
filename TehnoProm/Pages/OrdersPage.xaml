@@ -1,0 +1,346 @@
+﻿<Page x:Class="TehnoProm.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F3F6FA">
+
+
+    <Grid>
+
+        <ScrollViewer>
+
+
+            <StackPanel Margin="30">
+
+
+                <TextBlock Text="Производственные заказы"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#1F3A63"/>
+
+
+
+
+
+                <!-- Создание / редактирование заказа -->
+
+
+                <Border x:Name="borderOrderForm"
+                        Background="White"
+                        CornerRadius="15"
+                        Margin="0,25,0,20">
+
+
+                    <StackPanel Margin="20">
+
+
+                        <TextBlock Text="Создание / редактирование заказа"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#1F3A63"/>
+
+
+
+                        <TextBlock Text="Клиент"
+                                   Margin="0,20,0,5"/>
+
+
+                        <ComboBox x:Name="cbClient"
+                                  DisplayMemberPath="OrganizationName"
+                                  SelectedValuePath="Id"/>
+
+
+
+
+                        <TextBlock Text="Оборудование"
+                                   Margin="0,15,0,5"/>
+
+
+                        <ComboBox x:Name="cbEquipment"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"/>
+
+
+
+
+                        <TextBlock Text="Дата заказа"
+                                   Margin="0,15,0,5"/>
+
+
+                        <DatePicker x:Name="dpOrderDate"/>
+
+
+
+
+                        <TextBlock Text="Срок изготовления"
+                                   Margin="0,15,0,5"/>
+
+
+                        <DatePicker x:Name="dpDeadline"/>
+
+
+
+
+
+
+                        <TextBlock Text="Статус заказа"
+                                   Margin="0,15,0,5"/>
+
+
+                        <ComboBox x:Name="cbStatus"
+                                  Height="40">
+
+                            <ComboBoxItem Content="Новый"/>
+
+                            <ComboBoxItem Content="В работе"/>
+
+                            <ComboBoxItem Content="На контроле качества"/>
+
+                            <ComboBoxItem Content="Готов к отгрузке"/>
+
+                            <ComboBoxItem Content="Отгружен"/>
+
+                            <ComboBoxItem Content="Отменен"/>
+
+                        </ComboBox>
+
+
+                        <TextBlock Text="Описание заказа"
+                                   Margin="0,15,0,5"/>
+
+
+
+                        <TextBox x:Name="tbDescription"
+                                 Height="70"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"/>
+
+
+
+
+
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,20,0,0">
+
+
+
+                            <Button x:Name="btnAddOrder"
+                                    Content="Создать заказ"
+                                    Width="220"
+                                    Height="45"
+                                    Background="#F58A07"
+                                    Foreground="White"/>
+
+
+
+
+                            <Button x:Name="btnEditOrder"
+                                    Content="Сохранить изменения"
+                                    Width="220"
+                                    Height="45"
+                                    Margin="15,0,0,0"
+                                    Background="#1F3A63"
+                                    Foreground="White"/>
+
+
+
+                        </StackPanel>
+
+
+
+                    </StackPanel>
+
+
+                </Border>
+
+
+
+
+
+
+
+                <!-- Поиск -->
+
+
+                <TextBlock Text="Поиск"
+                           FontWeight="Bold"/>
+
+
+                <TextBox x:Name="tbSearch"
+                         Height="40"
+                         TextChanged="Search_TextChanged"/>
+
+
+
+
+
+
+
+
+                <!-- Таблица -->
+
+
+                <Border Background="White"
+                        CornerRadius="15"
+                        Margin="0,20,0,0">
+
+
+                    <DataGrid x:Name="dgOrders"
+                              Height="350"
+                              Margin="15"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionChanged="dgOrders_SelectionChanged">
+
+
+                        <DataGrid.Columns>
+
+
+
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                Width="60">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextCenterStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+                            <DataGridTextColumn Header="Клиент"
+                                                Binding="{Binding Client.OrganizationName}"
+                                                Width="220">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <DataGridTextColumn Header="Оборудование"
+                                                Binding="{Binding Equipment.Name}"
+                                                Width="220">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <DataGridTextColumn Header="Дата заказа"
+                                                Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                                Width="130">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextCenterStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <DataGridTextColumn Header="Срок"
+                                                Binding="{Binding Deadline, StringFormat={}{0:dd.MM.yyyy}}"
+                                                Width="130">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextCenterStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <DataGridTextColumn Header="Статус"
+                                                Binding="{Binding Status}"
+                                                Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridCellTextStyle}"/>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+
+
+                            <DataGridTemplateColumn Header="Срочность"
+                                                    Width="170">
+
+                                <DataGridTemplateColumn.CellTemplate>
+
+                                    <DataTemplate>
+
+                                        <Border Background="{Binding UrgencyColor}"
+                                                CornerRadius="6"
+                                                Padding="8,5"
+                                                HorizontalAlignment="Stretch"
+                                                Margin="3">
+
+                                            <TextBlock Text="{Binding UrgencyText}"
+                                                       Foreground="White"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="12"
+                                                       TextWrapping="Wrap"
+                                                       TextAlignment="Center"/>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </DataGridTemplateColumn.CellTemplate>
+
+                            </DataGridTemplateColumn>
+
+
+
+
+                            <DataGridTemplateColumn Header="Действие"
+                                                    Width="120">
+
+
+                                <DataGridTemplateColumn.CellTemplate>
+
+
+                                    <DataTemplate>
+
+
+                                        <Button Content="Удалить"
+                                                Background="#C62828"
+                                                Foreground="White"
+                                                Height="30"
+                                                Click="DeleteOrder_Click"/>
+
+
+                                    </DataTemplate>
+
+
+                                </DataGridTemplateColumn.CellTemplate>
+
+
+                            </DataGridTemplateColumn>
+
+
+
+
+                        </DataGrid.Columns>
+
+
+
+                    </DataGrid>
+
+
+
+                </Border>
+
+
+
+
+            </StackPanel>
+
+
+        </ScrollViewer>
+
+
+    </Grid>
+
+
+</Page>
